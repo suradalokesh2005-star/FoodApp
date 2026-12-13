@@ -1,6 +1,11 @@
-
 import React from "react";
-import { BrowserRouter, Link, Route, Routes, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  NavLink,
+  Route,
+  Routes,
+  Navigate
+} from "react-router-dom";
 
 import Home from "./Home";
 import Veg from "./Veg";
@@ -20,57 +25,109 @@ function App() {
 
       <div className="app-container">
 
-        {/* Navigation Bar */}
+        {/* NAVIGATION BAR */}
         <nav className="navbar">
 
-          {/* Company Logo */}
-          <div className="company-logo">
-            <h1>zomato<span>.</span></h1>
-            <p>FOOD DELIVERY</p>
-          </div>
+          {/* BITEIN BRAND LOGO */}
+          <NavLink to="/home" className="company-logo">
 
-          {/* Menu Items */}
+            <h1>
+              <span className="brand-icon">🍴</span>
+              BiteIn<span className="brand-dot">.</span>
+            </h1>
+
+            <p>EVERY BITE BEGINS HERE</p>
+
+          </NavLink>
+
+
+          {/* NAVIGATION MENU */}
           <div className="nav-menu">
 
-            <Link to="/home" className="nav-link">
+            <NavLink
+              to="/home"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               <span className="nav-icon">🏠</span>
               <span>Home</span>
-            </Link>
+            </NavLink>
 
-            <Link to="/veg" className="nav-link">
+
+            <NavLink
+              to="/veg"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               <span className="nav-icon">🥗</span>
               <span>Veg</span>
-            </Link>
+            </NavLink>
 
-            <Link to="/nonveg" className="nav-link">
+
+            <NavLink
+              to="/nonveg"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               <span className="nav-icon">🍗</span>
               <span>Non-Veg</span>
-            </Link>
+            </NavLink>
 
-            <Link to="/aboutus" className="nav-link">
+
+            <NavLink
+              to="/aboutus"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               <span className="nav-icon">ℹ️</span>
               <span>About Us</span>
-            </Link>
+            </NavLink>
 
-            <Link to="/cart" className="nav-link">
+
+            <NavLink
+              to="/cart"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
               <span className="nav-icon">🛒</span>
               <span>Cart</span>
-              <span className="cart-count">{cartItems.length}</span>
-            </Link>
+
+              <span className="cart-count">
+                {cartItems.length}
+              </span>
+
+            </NavLink>
 
           </div>
+
         </nav>
 
-        {/* Page Content */}
+
+        {/* MAIN PAGE CONTENT */}
         <main className="main-content">
 
           <Routes>
-            <Route path="/" element={<Navigate to="/home" replace />} />
+
+            <Route
+              path="/"
+              element={<Navigate to="/home" replace />}
+            />
+
             <Route path="/home" element={<Home />} />
+
             <Route path="/veg" element={<Veg />} />
+
             <Route path="/nonveg" element={<NonVeg />} />
+
             <Route path="/aboutus" element={<AboutUs />} />
+
             <Route path="/cart" element={<Cart />} />
+
           </Routes>
 
         </main>

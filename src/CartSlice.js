@@ -1,23 +1,63 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-let cartSlice = createSlice({
-    name: "cart",
-    initialState: [], 
-    reducers: {
-        addToCart: (state, action) => {
-           let existingItem = state.find( item => item.name === action.payload.name)
-            if(existingItem)
-            {   existingItem.quantity += 1; 
-            }
-            else{
-                let finalObject = {...action.payload,quantity:1};
-                state.push(finalObject);
-            }
-        }
+const cartSlice = createSlice({
+  name: "cart",
+
+  initialState: [],
+
+  reducers: {
+
+    addToCart: (state, action) => {
+      const item = action.payload;
+
+      const existingItem = state.find(
+        (product) => product.id === item.id
+      );
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        state.push({
+          ...item,
+          quantity: 1
+        });
+      }
+    },
+
+    removeFromCart: (state, action) => {
+      return state.filter(
+        (item) => item.id !== action.payload
+      );
+    },
+
+    increaseQuantity: (state, action) => {
+      const item = state.find(
+        (product) => product.id === action.payload
+      );
+
+      if (item) {
+        item.quantity += 1;
+      }
+    },
+
+    decreaseQuantity: (state, action) => {
+      const item = state.find(
+        (product) => product.id === action.payload
+      );
+
+      if (item && item.quantity > 1) {
+        item.quantity -= 1;
+      }
     }
+
+  }
 });
 
-export const {addToCart} = cartSlice.actions; 
+export const {
+  addToCart,
+  removeFromCart,
+  increaseQuantity,
+  decreaseQuantity
+} = cartSlice.actions;
 
-//Export the slice then imported by store 
-export default cartSlice.reducer
+export default cartSlice.reducer;

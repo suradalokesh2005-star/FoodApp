@@ -1,0 +1,423 @@
+/* GENERAL */
+
+.about-page {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fffaf6;
+  color: #292929;
+  min-height: 100vh;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+.about-page a {
+  text-decoration: none;
+}
+
+/* NAVBAR */
+
+.about-navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.about-logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.about-logo span {
+  color: #e64b32;
+}
+
+.about-nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.about-nav-links a {
+  color: #444;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-nav-links a:hover,
+.about-nav-links a.active {
+  color: #e64b32;
+}
+
+/* HERO */
+
+.about-hero {
+  padding: 75px 8%;
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  background: linear-gradient(120deg, #fff0e7, #ffe1d2);
+}
+
+.about-hero-content {
+  flex: 1;
+}
+
+.about-tag,
+.section-tag {
+  color: #e64b32;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.about-hero h1 {
+  font-size: 58px;
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.about-hero h1 span {
+  color: #e64b32;
+}
+
+.about-hero p {
+  color: #666;
+  line-height: 1.9;
+  max-width: 500px;
+  font-size: 15px;
+}
+
+.about-btn,
+.story-btn,
+.contact-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 25px;
+  background: #e64b32;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-btn:hover,
+.story-btn:hover,
+.contact-btn:hover {
+  background: #b92d1c;
+  transform: translateY(-3px);
+}
+
+.about-hero-image {
+  flex: 1;
+}
+
+.about-hero-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* OUR STORY */
+
+.about-story {
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  background: white;
+}
+
+.story-image {
+  flex: 1;
+}
+
+.story-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.story-content {
+  flex: 1;
+}
+
+.story-content h2 {
+  font-size: 34px;
+  line-height: 1.4;
+  margin: 18px 0;
+}
+
+.story-content h2 span {
+  color: #e64b32;
+}
+
+.story-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* MISSION AND VISION */
+
+.mission-section {
+  padding: 75px 8%;
+  background: #fff5ef;
+}
+
+.mission-heading,
+.why-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.mission-heading h2,
+.why-heading h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.mission-heading p,
+.why-heading p {
+  color: #777;
+}
+
+.mission-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.mission-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.mission-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.mission-icon {
+  font-size: 48px;
+}
+
+.mission-card h3 {
+  font-size: 23px;
+  margin: 15px 0;
+}
+
+.mission-card p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* WHY CHOOSE US */
+
+.why-section {
+  padding: 85px 8%;
+  background: white;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.why-card {
+  padding: 32px 20px;
+  text-align: center;
+  background: #fffaf6;
+  border: 1px solid #f4e6dd;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  background: #fff0e7;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.why-card div {
+  font-size: 43px;
+}
+
+.why-card h3 {
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+.why-card p {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.7;
+}
+
+/* STATISTICS */
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 55px 8%;
+  background: linear-gradient(110deg, #e64b32, #f17b45);
+  color: white;
+  text-align: center;
+}
+
+.stat-box h2 {
+  font-size: 38px;
+  margin: 0 0 10px;
+}
+
+.stat-box p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CONTACT */
+
+.about-contact {
+  padding: 80px 20px;
+  text-align: center;
+  background: #fff5ef;
+}
+
+.about-contact h2 {
+  font-size: 35px;
+  margin: 17px 0;
+}
+
+.about-contact p {
+  color: #777;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+.about-footer {
+  background: #241c19;
+  color: white;
+  text-align: center;
+  padding: 45px 20px 20px;
+}
+
+.about-footer h2 {
+  font-size: 25px;
+}
+
+.about-footer p {
+  color: #c5bdb9;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.about-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.about-footer-links a {
+  color: white;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.about-footer-links a:hover {
+  color: #ff765b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-hero,
+  .about-story {
+    gap: 30px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .about-navbar {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .about-nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .about-hero,
+  .about-story {
+    flex-direction: column;
+    padding: 50px 6%;
+  }
+
+  .about-hero h1 {
+    font-size: 42px;
+  }
+
+  .about-hero-image img,
+  .story-image img {
+    height: 280px;
+  }
+
+  .mission-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-contact h2 {
+    font-size: 27px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-footer-links {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .about-hero h1 {
+    font-size: 36px;
+  }
+
+}

@@ -1,3 +1,6 @@
+/* ================================
+   GLOBAL STYLES
+================================ */
 
 * {
   margin: 0;
@@ -6,75 +9,101 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f8f8f8;
+  color: #333;
 }
 
-/* Navigation Bar */
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* ================================
+   NAVIGATION BAR
+================================ */
 
 .navbar {
   width: 100%;
-  min-height: 85px;
-  background: white;
+  min-height: 95px;
+  padding: 12px 7%;
 
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 
-  padding: 12px 7%;
-  gap: 20px;
-
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
 
   position: sticky;
   top: 0;
   z-index: 1000;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
 }
 
-/* Logo */
+
+/* ================================
+   BITEIN COMPANY LOGO
+================================ */
 
 .company-logo {
-  flex-shrink: 0;
-}
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
-.company-logo h1 {
-  font-size: 39px;
-  font-weight: 900;
-  letter-spacing: -2px;
-  color: #e23744;
+  text-decoration: none;
+  cursor: pointer;
   line-height: 1;
 }
 
-.company-logo h1 span {
-  color: #222;
+.company-logo h1 {
+  display: flex;
+  align-items: center;
+
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -2px;
+
+  color: #e23744;
+}
+
+.brand-icon {
+  font-size: 27px;
+  margin-right: 7px;
+  letter-spacing: 0;
+}
+
+.brand-dot {
+  color: #ff9f1c;
 }
 
 .company-logo p {
   font-size: 9px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+
   color: #777;
-  margin-top: 5px;
-  text-align: center;
+
+  margin-top: 8px;
+  margin-left: 4px;
 }
 
-/* Menu */
+
+/* ================================
+   NAVIGATION MENU
+================================ */
 
 .nav-menu {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 12px;
 }
-
-/* Link Styling */
 
 .nav-link {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-
-  padding: 12px 17px;
 
   text-decoration: none;
   color: #444;
@@ -82,61 +111,98 @@ body {
   font-size: 15px;
   font-weight: 600;
 
-  border-radius: 8px;
-  white-space: nowrap;
+  padding: 12px 16px;
+  border-radius: 10px;
 
   transition: all 0.3s ease;
+  position: relative;
 }
 
-/* Icons */
+
+/* NAVIGATION ICONS */
 
 .nav-icon {
   font-size: 19px;
 }
 
-/* Hover Effect */
+
+/* HOVER EFFECT */
 
 .nav-link:hover {
-  background: #fff0f1;
   color: #e23744;
+  background: #fff0f1;
+  transform: translateY(-2px);
 }
 
-/* Cart Count */
+
+/* ACTIVE NAVIGATION */
+
+.nav-link.active {
+  color: #e23744;
+  background: #fff0f1;
+}
+
+
+/* ================================
+   CART COUNT BADGE
+================================ */
 
 .cart-count {
-  min-width: 21px;
-  height: 21px;
+  min-width: 23px;
+  height: 23px;
 
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   background: #e23744;
   color: white;
 
   border-radius: 50%;
-  font-size: 11px;
+
+  font-size: 12px;
   font-weight: bold;
-  padding: 3px;
+
+  padding: 2px;
 }
 
-/* Main Content */
+
+/* ================================
+   MAIN CONTENT
+================================ */
 
 .main-content {
   width: 100%;
-  min-height: 80vh;
+  min-height: calc(100vh - 95px);
+  animation: pageLoad 0.4s ease;
 }
 
-/* Tablet */
 
-@media (max-width: 900px) {
+/* PAGE ANIMATION */
 
-  .navbar {
-    padding: 12px 3%;
+@keyframes pageLoad {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  .company-logo h1 {
-    font-size: 32px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ================================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    padding: 12px 4%;
   }
 
   .nav-menu {
@@ -144,52 +210,80 @@ body {
   }
 
   .nav-link {
-    padding: 11px 10px;
+    padding: 10px;
     font-size: 13px;
   }
+
+  .company-logo h1 {
+    font-size: 29px;
+  }
+
+  .brand-icon {
+    font-size: 23px;
+  }
+
 }
 
-/* Mobile */
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
 
 @media (max-width: 650px) {
 
   .navbar {
     flex-direction: column;
-    padding: 15px 10px;
     gap: 15px;
-  }
-
-  .company-logo h1 {
-    font-size: 35px;
+    padding: 15px 10px;
   }
 
   .nav-menu {
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-link {
-    padding: 10px 12px;
+    padding: 9px 10px;
     font-size: 12px;
+    gap: 5px;
   }
 
   .nav-icon {
     font-size: 15px;
   }
+
+  .cart-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .company-logo h1 {
+    font-size: 30px;
+  }
+
+  .main-content {
+    min-height: calc(100vh - 140px);
+  }
+
 }
 
-/* Small Mobile */
+
+/* ================================
+   SMALL MOBILE
+================================ */
 
 @media (max-width: 380px) {
 
-  .nav-menu {
-    gap: 4px;
-  }
-
   .nav-link {
-    padding: 9px 8px;
+    padding: 7px;
     font-size: 11px;
   }
+
+  .nav-icon {
+    font-size: 13px;
+  }
+
 }
