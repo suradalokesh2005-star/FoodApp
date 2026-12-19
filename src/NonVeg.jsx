@@ -16,7 +16,7 @@ function NonVeg() {
       name: "Chicken Biryani",
       price: 220,
       quantity: "1 Plate",
-      image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500"
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAGb4GlhonJ7KfUeJ_xEd2nEx9BJwmtQVeXysB-9weBg&s=10"
     },
     {
       id: 102,
@@ -158,7 +158,7 @@ function NonVeg() {
   return (
     <div className="veg-container">
 
-      <ToastContainer position="top-center" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={3000} />
 
       <div className="veg-grid">
 

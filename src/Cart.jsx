@@ -1,30 +1,71 @@
+
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-
-import {
-  removeFromCart,
-  increaseQuantity,
-  decreaseQuantity
-} from "./CartSlice";
-
 import "./Cart.css";
 
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+
+
+import {
+  clear,
+  decrementQuantity,
+  incrementQuantity,
+  removeFromCart
+} from "./CartSlice";
+
+
+import { QRCode } from "react-qr-code";
 
 function Cart() {
 
   const cartItems = useSelector(
-    (globalState) => globalState.cart
+    globalState => globalState.cart
   );
 
   const dispatch = useDispatch();
 
-  // Calculate total quantity
-  const totalItems = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  // Increase quantity
+  const handleIncrement = (item) => {
+    dispatch(incrementQuantity(item));
+    toast.success(`${item.name} quantity increased!`, {
+    autoClose: 2000
+  });
+  };
+
+  // Decrease quantity
+  const handleDecrement = (item) => {
+    dispatch(decrementQuantity(item));
+
+    if (item.quantity === 1) {
+      toast.error(`${item.name} removed from cart!`);
+    } else {
+      toast.info("Quantity decreased!", { autoClose: 2000 });
+
+    }
+  };
+
+  // Remove individual product
+  const handleRemove = (item) => {
+    dispatch(removeFromCart(item));
+    toast.error(`${item.name} removed from cart!`, { autoClose: 2000 });
+
+  };
+
+  // Clear entire cart
+  const handleClearCart = () => {
+
+    if (cartItems.length === 0) {
+      toast.warning("Your cart is already empty!", {
+      autoClose: 2000
+    });
+      return;
+    }
+
+    dispatch(clear());
+    toast.warning("Your cart has been cleared!", {
+    autoClose: 2000
+  });
+  };
 
   // Calculate grand total
   const grandTotal = cartItems.reduce(
@@ -32,173 +73,76 @@ function Cart() {
     0
   );
 
-  // Remove Product - BiteIn Red Notification
-  const handleRemove = (item) => {
-
-    dispatch(removeFromCart(item.id));
-
-    toast.error(
-      `${item.name} removed from cart!`,
-      {
-        position: "top-right",
-        autoClose: 2000,
-        theme: "colored"
-      }
-    );
-
-  };
-
-  // Increase Quantity
-  const handleIncrease = (item) => {
-
-    dispatch(increaseQuantity(item.id));
-
-    toast.success(
-      `${item.name} quantity increased!`,
-      {
-        position: "top-right",
-        autoClose: 1500
-      }
-    );
-
-  };
-
-  // Decrease Quantity
-  const handleDecrease = (item) => {
-
-    if (item.quantity > 1) {
-
-      dispatch(decreaseQuantity(item.id));
-
-      toast.info(
-        `${item.name} quantity decreased!`,
-        {
-          position: "top-right",
-          autoClose: 1500
-        }
-      );
-
-    }
-
-  };
-
   return (
-
     <div className="cart-container">
 
-      {/* React Toastify Container */}
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        pauseOnHover
-        draggable
-        theme="colored"
-      />
-
-      {/* Cart Header */}
-      <div className="cart-header">
-
-        <h1>🛒 My Shopping Cart</h1>
-
-        <p>Fresh food, delicious choices!</p>
-
-      </div>
-
+      <h1 className="cart-heading">🛒 Your Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
 
-        /* Empty Cart */
         <div className="empty-cart">
-
-          <div className="empty-cart-icon">
-            🛍️
-          </div>
-
           <h2>Your Cart is Empty!</h2>
-
-          <p>
-            You haven't added any delicious food yet.
-          </p>
-
+          <p>Add some delicious products to your cart.</p>
         </div>
 
       ) : (
 
-        <div className="cart-content">
+        <>
 
-          {/* Cart Products */}
           <div className="cart-products">
-
-            <h2>
-              Your Items ({totalItems})
-            </h2>
 
             {cartItems.map((item) => (
 
-              <div className="cart-item" key={item.id}>
+              <div className="cart-card" key={item.id || item.name}>
 
-                {/* Product Image */}
-                <div className="cart-image">
+                <div className="cart-product-info">
 
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                  />
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="cart-product-image"
+                    />
+                  )}
 
-                </div>
+                  <div className="cart-product-details">
+                    <h3>{item.name}</h3>
 
+                    <p>
+                      Price: ₹{item.price}
+                    </p>
 
-                {/* Product Details */}
-                <div className="cart-details">
-
-                  <h3>{item.name}</h3>
-
-                  <p className="cart-price">
-                    ₹{item.price} / item
-                  </p>
-
-
-                  {/* Quantity Controls */}
-                  <div className="quantity-controls">
-
-                    <button
-                      onClick={() => handleDecrease(item)}
-                      disabled={item.quantity <= 1}
-                    >
-                      −
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button
-                      onClick={() => handleIncrease(item)}
-                    >
-                      +
-                    </button>
-
+                    <p>
+                      Subtotal: ₹{item.price * item.quantity}
+                    </p>
                   </div>
 
                 </div>
 
-
-                {/* Item Total and Remove */}
-                <div className="cart-actions">
-
-                  <h3>
-                    ₹{item.price * item.quantity}
-                  </h3>
+                <div className="cart-quantity">
 
                   <button
-                    className="remove-btn"
-                    onClick={() => handleRemove(item)}
+                    onClick={() => handleDecrement(item)}
                   >
-                    🗑 Remove
+                    -
+                  </button>
+
+                  <span>{item.quantity}</span>
+
+                  <button
+                    onClick={() => handleIncrement(item)}
+                  >
+                    +
                   </button>
 
                 </div>
+
+                <button
+                  className="cart-remove-btn"
+                  onClick={() => handleRemove(item)}
+                >
+                  🗑 Remove
+                </button>
 
               </div>
 
@@ -206,77 +150,50 @@ function Cart() {
 
           </div>
 
-
-          {/* Order Summary */}
           <div className="cart-summary">
 
             <h2>Order Summary</h2>
 
-            <div className="summary-row">
+            <p>
+              Total Products: {cartItems.reduce(
+                (total, item) => total + item.quantity, 0
+              )}
+            </p>
 
-              <span>Total Products</span>
-
-              <span>{cartItems.length}</span>
-
-            </div>
-
-
-            <div className="summary-row">
-
-              <span>Total Quantity</span>
-
-              <span>{totalItems}</span>
-
-            </div>
-
-
-            <div className="summary-row">
-
-              <span>Delivery Charges</span>
-
-              <span className="free-delivery">
-                FREE
-              </span>
-
-            </div>
-
-
-            <hr />
-
-
-            <div className="summary-row grand-total">
-
-              <span>Grand Total</span>
-
-              <span>₹{grandTotal}</span>
-
-            </div>
-
+            <h3>
+              Grand Total: ₹{grandTotal.toFixed(2)}
+            </h3>
 
             <button
-              className="checkout-btn"
-              onClick={() =>
-                toast.info("Checkout functionality coming soon!")
-              }
+              className="clear-cart-btn"
+              onClick={handleClearCart}
             >
-              Proceed to Checkout →
+              🗑 Clear Cart
             </button>
-
-
-            <p className="secure-message">
-              🔒 Your shopping experience matters to us.
-            </p>
 
           </div>
 
-        </div>
+          <div className="payment-section">
+
+            <h2>Scan & Pay</h2>
+
+            <p>Scan this QR code to make your payment.</p>
+
+            <QRCode
+              value={`upi://pay?pa=7989475709@nyes&pn=LokeshStore&am=${grandTotal.toFixed(2)}&cu=INR`}
+              size={180}
+            />
+
+            <h3>Pay ₹{grandTotal.toFixed(2)}</h3>
+
+          </div>
+
+        </>
 
       )}
 
     </div>
-
   );
-
 }
 
 export default Cart;

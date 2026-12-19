@@ -1,0 +1,189 @@
+/* MAIN PAGE */
+
+.cooldrinks-page {
+  min-height: 100vh;
+  padding: 45px 7%;
+  background: #f2faff;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.cooldrinks-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.cooldrinks-header > span {
+  color: #0099cc;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.cooldrinks-header h1 {
+  font-size: 42px;
+  color: #183b56;
+  margin: 15px 0;
+}
+
+.cooldrinks-header h1 span {
+  color: #0099cc;
+}
+
+.cooldrinks-header p {
+  color: #777;
+  font-size: 16px;
+}
+
+/* CART BUTTON */
+
+.cooldrinks-cart-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 25px;
+  background: #183b56;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.cooldrinks-cart-link:hover {
+  background: #0099cc;
+  transform: translateY(-3px);
+}
+
+/* DRINKS GRID */
+
+.cooldrinks-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* DRINK CARD */
+
+.cooldrink-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.cooldrink-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* IMAGE */
+
+.cooldrink-image {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cooldrink-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.cooldrink-card:hover .cooldrink-image img {
+  transform: scale(1.1);
+}
+
+/* BADGE */
+
+.cooldrink-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  color: #0099cc;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* DETAILS */
+
+.cooldrink-details {
+  padding: 18px;
+}
+
+.cooldrink-details h3 {
+  color: #183b56;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.cooldrink-details p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* PRICE AND BUTTON */
+
+.cooldrink-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.cooldrink-footer h4 {
+  color: #0099cc;
+  font-size: 20px;
+}
+
+.cooldrink-btn {
+  border: none;
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  color: white;
+  padding: 10px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.cooldrink-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 12px rgba(0, 180, 219, 0.3);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .cooldrinks-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .cooldrinks-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .cooldrinks-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cooldrinks-header h1 {
+    font-size: 30px;
+  }
+
+  .cooldrinks-page {
+    padding: 30px 5%;
+  }
+}

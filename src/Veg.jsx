@@ -201,15 +201,11 @@ function Veg() {
     <div className="veg-container">
 
       <ToastContainer
-        position="top-center"
+        position="top-right"
         autoClose={2500}
       />
 
-      {/* Veg Page Heading */}
-      <div className="veg-heading">
-        <h1>🥗 Vegetarian Food Menu</h1>
-        <p>Delicious vegetarian dishes made fresh for you!</p>
-      </div>
+      
 
       {/* Food Products */}
       <div className="veg-grid">

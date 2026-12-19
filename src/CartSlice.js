@@ -7,47 +7,58 @@ const cartSlice = createSlice({
 
   reducers: {
 
+    // ADD TO CART
     addToCart: (state, action) => {
-      const item = action.payload;
-
       const existingItem = state.find(
-        (product) => product.id === item.id
+        item => item.name === action.payload.name
       );
 
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
         state.push({
-          ...item,
+          ...action.payload,
           quantity: 1
         });
       }
     },
 
+    // REMOVE ITEM
     removeFromCart: (state, action) => {
       return state.filter(
-        (item) => item.id !== action.payload
+        item => item.name !== action.payload.name
       );
     },
 
-    increaseQuantity: (state, action) => {
-      const item = state.find(
-        (product) => product.id === action.payload
+    // INCREMENT QUANTITY
+    incrementQuantity: (state, action) => {
+      const existingItem = state.find(
+        item => item.name === action.payload.name
       );
 
-      if (item) {
-        item.quantity += 1;
+      if (existingItem) {
+        existingItem.quantity += 1;
       }
     },
 
-    decreaseQuantity: (state, action) => {
-      const item = state.find(
-        (product) => product.id === action.payload
+    // DECREMENT QUANTITY
+    decrementQuantity: (state, action) => {
+      const itemIndex = state.findIndex(
+        item => item.name === action.payload.name
       );
 
-      if (item && item.quantity > 1) {
-        item.quantity -= 1;
+      if (itemIndex !== -1) {
+        if (state[itemIndex].quantity > 1) {
+          state[itemIndex].quantity -= 1;
+        } else {
+          state.splice(itemIndex, 1);
+        }
       }
+    },
+
+    // CLEAR ENTIRE CART
+    clear: () => {
+      return [];
     }
 
   }
@@ -56,8 +67,9 @@ const cartSlice = createSlice({
 export const {
   addToCart,
   removeFromCart,
-  increaseQuantity,
-  decreaseQuantity
+  incrementQuantity,
+  decrementQuantity,
+  clear
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

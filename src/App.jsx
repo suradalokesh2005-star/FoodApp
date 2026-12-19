@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
   BrowserRouter,
   NavLink,
@@ -12,13 +13,19 @@ import Veg from "./Veg";
 import NonVeg from "./NonVeg";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
+import Deserts from "./Deserts";
+import CoolDrinks from "./CoolDrinks";
 
 import { useSelector } from "react-redux";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
 function App() {
 
-  const cartItems = useSelector(globalState => globalState.cart);
+  const cartItems = useSelector(
+    globalState => globalState.cart
+  );
 
   return (
     <BrowserRouter>
@@ -28,7 +35,7 @@ function App() {
         {/* NAVIGATION BAR */}
         <nav className="navbar">
 
-          {/* BITEIN BRAND LOGO */}
+          {/* BITEIN LOGO */}
           <NavLink to="/home" className="company-logo">
 
             <h1>
@@ -40,62 +47,36 @@ function App() {
 
           </NavLink>
 
-
           {/* NAVIGATION MENU */}
           <div className="nav-menu">
 
-            <NavLink
-              to="/home"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              <span className="nav-icon">🏠</span>
-              <span>Home</span>
+            <NavLink to="/home" className="nav-link">
+              🏠 Home
             </NavLink>
 
-
-            <NavLink
-              to="/veg"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              <span className="nav-icon">🥗</span>
-              <span>Veg</span>
+            <NavLink to="/veg" className="nav-link">
+              🥗 Veg
             </NavLink>
 
-
-            <NavLink
-              to="/nonveg"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              <span className="nav-icon">🍗</span>
-              <span>Non-Veg</span>
+            <NavLink to="/nonveg" className="nav-link">
+              🍗 Non-Veg
             </NavLink>
 
-
-            <NavLink
-              to="/aboutus"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              <span className="nav-icon">ℹ️</span>
-              <span>About Us</span>
+            <NavLink to="/deserts" className="nav-link">
+              🍰 Desserts
             </NavLink>
 
+            <NavLink to="/cooldrinks" className="nav-link">
+              🥤 Cool Drinks
+            </NavLink>
 
-            <NavLink
-              to="/cart"
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
-            >
-              <span className="nav-icon">🛒</span>
-              <span>Cart</span>
+            <NavLink to="/aboutus" className="nav-link">
+              ℹ️ About Us
+            </NavLink>
+
+            <NavLink to="/cart" className="nav-link">
+
+              🛒 Cart
 
               <span className="cart-count">
                 {cartItems.length}
@@ -106,7 +87,6 @@ function App() {
           </div>
 
         </nav>
-
 
         {/* MAIN PAGE CONTENT */}
         <main className="main-content">
@@ -124,6 +104,10 @@ function App() {
 
             <Route path="/nonveg" element={<NonVeg />} />
 
+            <Route path="/deserts" element={<Deserts />} />
+
+            <Route path="/cooldrinks" element={<CoolDrinks />} />
+
             <Route path="/aboutus" element={<AboutUs />} />
 
             <Route path="/cart" element={<Cart />} />
@@ -131,8 +115,19 @@ function App() {
           </Routes>
 
         </main>
+                
+
+        {/* REACT TOASTIFY NOTIFICATIONS */}
+        <ToastContainer
+  position="top-right"
+  autoClose={2000}
+  theme="colored"
+  newestOnTop={true}
+/>
 
       </div>
+
+      
 
     </BrowserRouter>
   );
