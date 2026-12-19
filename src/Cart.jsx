@@ -3,8 +3,6 @@ import React from "react";
 import "./Cart.css";
 
 import { useDispatch, useSelector } from "react-redux";
-import { toast } from "react-toastify";
-
 
 import {
   clear,
@@ -13,6 +11,8 @@ import {
   removeFromCart
 } from "./CartSlice";
 
+import "react-toastify/dist/ReactToastify.css";
+import { toast, ToastContainer } from "react-toastify";
 
 import { QRCode } from "react-qr-code";
 
@@ -27,28 +27,35 @@ function Cart() {
   // Increase quantity
   const handleIncrement = (item) => {
     dispatch(incrementQuantity(item));
+
     toast.success(`${item.name} quantity increased!`, {
-    autoClose: 2000
-  });
+      autoClose: 2000
+    });
   };
 
   // Decrease quantity
   const handleDecrement = (item) => {
+
     dispatch(decrementQuantity(item));
 
     if (item.quantity === 1) {
-      toast.error(`${item.name} removed from cart!`);
+      toast.error(`${item.name} removed from cart!`, {
+        autoClose: 2000
+      });
     } else {
-      toast.info("Quantity decreased!", { autoClose: 2000 });
-
+      toast.info(`${item.name} quantity decreased!`, {
+        autoClose: 2000
+      });
     }
   };
 
   // Remove individual product
   const handleRemove = (item) => {
     dispatch(removeFromCart(item));
-    toast.error(`${item.name} removed from cart!`, { autoClose: 2000 });
 
+    toast.error(`${item.name} removed from cart!`, {
+      autoClose: 2000
+    });
   };
 
   // Clear entire cart
@@ -56,15 +63,17 @@ function Cart() {
 
     if (cartItems.length === 0) {
       toast.warning("Your cart is already empty!", {
-      autoClose: 2000
-    });
+        autoClose: 2000
+      });
+
       return;
     }
 
     dispatch(clear());
+
     toast.warning("Your cart has been cleared!", {
-    autoClose: 2000
-  });
+      autoClose: 2000
+    });
   };
 
   // Calculate grand total
@@ -74,9 +83,18 @@ function Cart() {
   );
 
   return (
+
     <div className="cart-container">
 
-      <h1 className="cart-heading">🛒 Your Shopping Cart</h1>
+      {/* TOAST CONTAINER */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+      />
+
+      <h1 className="cart-heading">
+        🛒 Your Shopping Cart
+      </h1>
 
       {cartItems.length === 0 ? (
 
@@ -89,11 +107,15 @@ function Cart() {
 
         <>
 
+          {/* CART PRODUCTS */}
           <div className="cart-products">
 
             {cartItems.map((item) => (
 
-              <div className="cart-card" key={item.id || item.name}>
+              <div
+                className="cart-card"
+                key={item.id || item.name}
+              >
 
                 <div className="cart-product-info">
 
@@ -106,6 +128,7 @@ function Cart() {
                   )}
 
                   <div className="cart-product-details">
+
                     <h3>{item.name}</h3>
 
                     <p>
@@ -115,10 +138,12 @@ function Cart() {
                     <p>
                       Subtotal: ₹{item.price * item.quantity}
                     </p>
+
                   </div>
 
                 </div>
 
+                {/* QUANTITY CONTROLS */}
                 <div className="cart-quantity">
 
                   <button
@@ -137,6 +162,7 @@ function Cart() {
 
                 </div>
 
+                {/* REMOVE BUTTON */}
                 <button
                   className="cart-remove-btn"
                   onClick={() => handleRemove(item)}
@@ -150,14 +176,18 @@ function Cart() {
 
           </div>
 
+          {/* ORDER SUMMARY */}
           <div className="cart-summary">
 
             <h2>Order Summary</h2>
 
             <p>
-              Total Products: {cartItems.reduce(
-                (total, item) => total + item.quantity, 0
-              )}
+              Total Products: {
+                cartItems.reduce(
+                  (total, item) => total + item.quantity,
+                  0
+                )
+              }
             </p>
 
             <h3>
@@ -173,18 +203,23 @@ function Cart() {
 
           </div>
 
+          {/* PAYMENT SECTION */}
           <div className="payment-section">
 
             <h2>Scan & Pay</h2>
 
-            <p>Scan this QR code to make your payment.</p>
+            <p>
+              Scan this QR code to make your payment.
+            </p>
 
             <QRCode
               value={`upi://pay?pa=7989475709@nyes&pn=LokeshStore&am=${grandTotal.toFixed(2)}&cu=INR`}
               size={180}
             />
 
-            <h3>Pay ₹{grandTotal.toFixed(2)}</h3>
+            <h3>
+              Pay ₹{grandTotal.toFixed(2)}
+            </h3>
 
           </div>
 
@@ -193,7 +228,9 @@ function Cart() {
       )}
 
     </div>
+
   );
+
 }
 
 export default Cart;

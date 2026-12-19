@@ -86,7 +86,7 @@ function NonVeg() {
       name: "Prawns Biryani",
       price: 300,
       quantity: "1 Plate",
-      image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500"
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy2weDfdjoFltYDBCEUwOvooRgB1UBjS2pguQlEqyIWw&s=10"
     },
     {
       id: 112,
@@ -149,7 +149,7 @@ function NonVeg() {
       name: "Grilled Chicken",
       price: 350,
       quantity: "Half Chicken",
-      image: "https://images.unsplash.com/photo-1532634896-26909d0d4b9e?w=500"
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9rOqaW4OwfrqbFY_i6VPoux9hwOLZ1F93Gweau1nTeA&s=10"
     }
   ];
 
