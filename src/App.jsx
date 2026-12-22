@@ -15,17 +15,29 @@ import AboutUs from "./AboutUs";
 import Cart from "./Cart";
 import Deserts from "./Deserts";
 import CoolDrinks from "./CoolDrinks";
+import Register from "./Register";
+import Login from "./Login";
 
 import { useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
+
+
 function App() {
 
   const cartItems = useSelector(
     globalState => globalState.cart
   );
+
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  let logoutLogics = () => {
+    localStorage.removeItem("loggedInUser");
+
+    window.location.reload();
+  }
 
   return (
     <BrowserRouter>
@@ -70,19 +82,34 @@ function App() {
               🥤 Cool Drinks
             </NavLink>
 
-            <NavLink to="/aboutus" className="nav-link">
+            {/* <NavLink to="/aboutus" className="nav-link">
               ℹ️ About Us
-            </NavLink>
+            </NavLink> */}
 
             <NavLink to="/cart" className="nav-link">
-
               🛒 Cart
-
               <span className="cart-count">
                 {cartItems.length}
               </span>
 
             </NavLink>
+            <NavLink to="/register" className="nav-link">
+              Register
+            </NavLink>
+
+             {user ? (
+              <>
+                {/* <span>Welcome {user.email.substring(0,user,email.indexOf("@"))}</span> */}
+                <span>Welcome {user.email.split("@")[0]}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <NavLink to="/login" className="nav-link">
+              <span>Login</span>
+            </NavLink>
+            )}
+
+
 
           </div>
 
@@ -111,6 +138,12 @@ function App() {
             <Route path="/aboutus" element={<AboutUs />} />
 
             <Route path="/cart" element={<Cart />} />
+
+             <Route path="/register" element={<Register />} />
+
+               <Route path="/login" element={<Login />} />
+
+
 
           </Routes>
 
